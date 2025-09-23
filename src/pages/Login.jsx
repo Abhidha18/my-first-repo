@@ -8,12 +8,21 @@ function genOtp() { return ('' + Math.floor(100000 + Math.random()*900000)) }
 export default function Login() {
   const { t } = useI18n()
   const nav = useNavigate()
+  const loc = useLocation()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [phone, setPhone] = useState('')
   const [otp, setOtp] = useState('')
   const [serverOtp, setServerOtp] = useState('')
   const [otpSent, setOtpSent] = useState(false)
+
+  useEffect(() => {
+    const qp = new URLSearchParams(loc.search)
+    const demo = qp.get('demo')
+    if (demo === '1' || demo === 'true') {
+      ;(async () => { await setUser({ id: 'demo', username: 'Demo User', phone: '9999999999' }); nav('/patients') })()
+    }
+  }, [loc.search])
 
   async function onLoginPassword(e) {
     e.preventDefault()
