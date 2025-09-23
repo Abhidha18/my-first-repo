@@ -59,7 +59,7 @@ const STRINGS = {
     today: 'Today'
   },
   hi: {
-    appName: 'आशा हेल्थ',
+    appName: 'आशा हेल्���',
     login: 'लॉगिन',
     signup: 'साइन अप',
     username: 'उपयोगकर्ता नाम',
@@ -93,7 +93,7 @@ const STRINGS = {
     save: 'सेव करें',
     cancel: 'रद्द करें',
     syncOk: 'सिंक हुआ',
-    syncPending: 'सिंक लंबित',
+    syncPending: 'सिं��� लंबित',
     syncError: 'सिंक त्रुटि',
     language: 'भाषा',
     role: 'भूमिका',
@@ -180,7 +180,7 @@ export function I18nProvider({ children }) {
   const [lang, setLang] = useState(localStorage.getItem('lang') || 'en')
   const t = useMemo(() => STRINGS[lang] || STRINGS.en, [lang])
   const value = useMemo(() => ({ lang, t, setLang: (l) => { localStorage.setItem('lang', l); setLang(l) } }), [lang])
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+  return React.createElement(I18nContext.Provider, { value: value }, children)
 }
 
 export function useI18n() { return useContext(I18nContext) }
