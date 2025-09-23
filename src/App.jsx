@@ -11,7 +11,7 @@ import { getUser, logout } from './state/store'
 import './styles.css'
 
 function useAuth() {
-  const [u, setU] = React.useState(null)
+  const [u, setU] = React.useState(undefined)
   React.useEffect(() => { (async () => setU(await getUser()))() }, [])
   return [u, setU]
 }
@@ -38,7 +38,7 @@ function Layout({ children }) {
 function RequireAuth({ children }) {
   const [user] = useAuth()
   const loc = useLocation()
-  if (user === null) return <div className="container"><div className="card">Loading…</div></div>
+  if (user === undefined) return <div className="container"><div className="card">Loading…</div></div>
   return user ? children : <Navigate to="/login" state={{ from: loc }} replace />
 }
 
