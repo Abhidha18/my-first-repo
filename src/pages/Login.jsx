@@ -55,7 +55,10 @@ export default function Login() {
         <form onSubmit={onLoginPassword}>
           <div className="field"><div className="label">{t.username}</div><input className="input" value={username} onChange={e=>setUsername(e.target.value)} /></div>
           <div className="field"><div className="label">{t.password}</div><input className="input" type="password" value={password} onChange={e=>setPassword(e.target.value)} /></div>
-          <button className="btn" type="submit">{t.login}</button>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button className="btn" type="submit">{t.login}</button>
+            <button type="button" className="btn muted" onClick={async()=>{ await setUser({ id: 'demo', username: 'Demo User', phone: '9999999999' }); nav('/patients') }}>Demo Login</button>
+          </div>
         </form>
       </div>
 
