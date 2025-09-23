@@ -19,14 +19,23 @@ body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helve
 
 @media (max-width: 991px) {
   .brand-logo {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
     background-image: url("https://cdn.builder.io/api/v1/image/assets%2F98fd3d00a7924840ac38049f00b11785%2F59e5b65c23e1461ba069ca7ce1ea8d55?format=webp&width=800");
     background-repeat: no-repeat;
     background-position: center;
-    background-size: cover;
+    background-size: contain;
     background-color: rgba(236, 253, 255, 1);
     color: transparent;
     font-size: 0;
+    margin-top: 0;
+    margin-bottom: 0;
   }
+  .brand { align-items: center; }
 }
 .lang-select { border: 1px solid #d7e3ef; border-radius: 12px; padding: 6px 10px; background: var(--card); color: var(--text); }
 .sync-indicator { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
