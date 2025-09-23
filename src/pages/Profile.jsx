@@ -1,17 +1,28 @@
 import React, { useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
 import { getAttendance, markAttendance, getUser } from '../state/store'
+import { getPatients } from '../state/store'
 
 export default function Profile() {
   const { t } = useI18n()
   const [att, setAtt] = useState({})
   const [user, setUserState] = useState(null)
-  useEffect(() => { (async () => { setAtt(await getAttendance()); setUserState(await getUser()) })() }, [])
+  const [counts, setCounts] = useState({ patients: 0, visits: 0 })
+  useEffect(() => { (async () => {
+    const a = await getAttendance();
+    setAtt(a);
+    setUserState(await getUser());
+    const p = await getPatients();
+    const visits = Object.values(a).filter(Boolean).length;
+    setCounts({ patients: p.length, visits });
+  })() }, [])
 
   async function onMark() {
     const key = new Date().toISOString().slice(0,10)
     const a = await markAttendance(key)
     setAtt(a)
+    const visits = Object.values(a).filter(Boolean).length
+    setCounts((c) => ({ ...c, visits }))
   }
 
   const todayKey = new Date().toISOString().slice(0,10)
@@ -35,8 +46,8 @@ export default function Profile() {
         </div>
         <div style={{ marginTop: 10 }} className="label">{t.quickStats}</div>
         <div style={{ display:'flex', gap: 8, marginTop: 6 }}>
-          <div className="badge">Patients: {/* dynamically computed elsewhere */}</div>
-          <div className="badge">Visits: 0</div>
+          <div className="badge">Patients: {counts.patients}</div>
+          <div className="badge">Visits: {counts.visits}</div>
         </div>
       </div>
     </div>
